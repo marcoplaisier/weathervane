@@ -37,8 +37,8 @@ class TestBuienRadarDataSourceResilience(unittest.IsolatedAsyncioTestCase):
         mock_response.elapsed = MagicMock()
         mock_response.elapsed.total_seconds.return_value = 0.1  # 100 ms
 
-        # Mock the json() method to return actual dict
-        expected_data = {"actual": {"actual": "data"}}
+        # Mock the json() method to return a valid 2.0-shaped dict
+        expected_data = {"actual": {"stationmeasurements": [{"stationid": 6260}]}}
         mock_response.json.return_value = expected_data
 
         mock_client_instance.get.return_value = mock_response
@@ -69,7 +69,7 @@ class TestBuienRadarDataSourceResilience(unittest.IsolatedAsyncioTestCase):
         mock_successful_response.status_code = HTTP_OK
         mock_successful_response.elapsed = MagicMock()
         mock_successful_response.elapsed.total_seconds.return_value = 0.1
-        expected_data = {"success": True}
+        expected_data = {"actual": {"stationmeasurements": [{"stationid": 6260}]}}
         mock_successful_response.json.return_value = expected_data
 
         mock_client_instance.get.side_effect = [
@@ -111,8 +111,8 @@ class TestBuienRadarDataSourceResilience(unittest.IsolatedAsyncioTestCase):
         mock_successful_response.status_code = HTTP_OK
         mock_successful_response.elapsed = MagicMock()
         mock_successful_response.elapsed.total_seconds.return_value = 0.1  # 100ms
-        # Mock the json() method to return actual dict
-        expected_data = {"success": True}
+        # Mock the json() method to return a valid 2.0-shaped dict
+        expected_data = {"actual": {"stationmeasurements": [{"stationid": 6260}]}}
         mock_successful_response.json.return_value = expected_data
 
         mock_client_instance.get.side_effect = [

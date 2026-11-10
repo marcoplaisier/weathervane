@@ -7,6 +7,7 @@ import time
 import httpx
 
 from weathervane.datasources import BuienRadarDataSource
+from weathervane.homeassistant import start_home_assistant
 from weathervane.parser import WeathervaneConfigParser
 from weathervane.weathervaneinterface import Display, WeatherVaneInterface
 
@@ -50,6 +51,7 @@ class WeatherVane(object):
         self.end_collection_time = time.monotonic()
         self.queue = asyncio.Queue(maxsize=1)
         self.data_source = BuienRadarDataSource(self.queue, self.stations, self.bits)
+        self.home_assistant = None
 
     async def start_data_collection(self):
         await asyncio.create_task(self.data_source.fetch_weather_data())
@@ -58,6 +60,8 @@ class WeatherVane(object):
         wd = self.queue.get_nowait()
         self.old_weatherdata, self.wd = self.wd, wd
         logger.info("weather data", extra=wd)
+        if self.home_assistant:
+            self.home_assistant.publish(wd)
         return wd
 
     @staticmethod
@@ -134,11 +138,18 @@ async def main():
         default="config.ini",
         help="get the configuration from a specific configuration file",
     )
+    parser.add_argument(
+        "--homeassistant-config",
+        action="store",
+        default="homeassistant.ini",
+        help="optional configuration file for sending weather data to Home Assistant",
+    )
     args = parser.parse_args()
 
     wv_config = get_configuration(args)
     logger.info("Weathervane started with properties", extra=wv_config)
     wv = WeatherVane(**wv_config)
+    wv.home_assistant = start_home_assistant(args.homeassistant_config)
     await wv.loop()
 
 

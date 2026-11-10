@@ -27,6 +27,9 @@
 /venv/
 /.venv/
 
+# Home Assistant settings, which can contain a password
+/homeassistant.ini
+
 # private and public key files
 *.pem
 

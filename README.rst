@@ -37,6 +37,19 @@ The installation includes a WiFi watchdog service that monitors network connecti
 * Disable: ``sudo systemctl disable --now wifi-watchdog.service``
 * Enable: ``sudo systemctl enable --now wifi-watchdog.service``
 
+Home Assistant
+--------------
+Weathervane can send its weather data to Home Assistant over MQTT. The device and its sensors are registered through MQTT discovery. This is optional and has its own configuration file. If the file is missing, or Home Assistant or the broker is unavailable, the display keeps working as usual and the weather data for Home Assistant is dropped.
+
+**Setup:**
+
+1. Set up the MQTT integration in Home Assistant, with a broker that the Raspberry Pi can reach
+2. Copy ``homeassistant.ini.example`` to ``homeassistant.ini`` in the installation folder and fill in the broker details
+3. Make the file readable for the service only: ``sudo chown weathervane:weathervane homeassistant.ini && sudo chmod 600 homeassistant.ini``
+4. Restart the service: ``sudo systemctl restart weathervane.service``
+
+The sensors show as unavailable while the weather data has an error, instead of showing placeholder values. The "Weather data error" sensor shows the error itself.
+
 Testing
 -------
 Run the tests in the folder tests.

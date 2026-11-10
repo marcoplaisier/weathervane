@@ -1,6 +1,7 @@
 httpx
 spidev
 gpiozero
+paho-mqtt>=2.1.0
 
 # Testing related
 pytest

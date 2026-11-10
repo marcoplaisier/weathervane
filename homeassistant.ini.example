@@ -1,0 +1,25 @@
+# Copy this file to homeassistant.ini to send weather data to Home Assistant over MQTT.
+# Without homeassistant.ini the integration is disabled. This file is separate from config.ini, and a problem
+# with it, or with the MQTT broker, does not affect the display.
+#
+# Home Assistant needs the MQTT integration, connected to the same broker, with discovery enabled (the default).
+
+[MQTT]
+# Required: the hostname or IP address of the MQTT broker
+host=homeassistant.local
+port=1883
+# Leave empty if the broker allows anonymous access
+username=
+password=
+# Set to true to connect with TLS, verified against the system certificates. The usual TLS port is 8883.
+tls=false
+
+[Home Assistant]
+# Must be unique on the broker. Only letters, digits, '_' and '-' are allowed.
+device_id=weathervane
+# The name shown in Home Assistant
+device_name=Weathervane
+# Must match the discovery prefix of the MQTT integration in Home Assistant
+discovery_prefix=homeassistant
+# State is published under <topic_prefix>/<device_id>/
+topic_prefix=weathervane
